@@ -1,0 +1,2548 @@
+:root {
+  color-scheme: dark;
+  --bg: #080b12;
+  --bg-soft: #0c111b;
+  --surface: rgba(11, 17, 27, 0.86);
+  --surface-strong: rgba(15, 22, 35, 0.96);
+  --line: rgba(239, 204, 143, 0.18);
+  --line-cool: rgba(148, 181, 205, 0.14);
+  --text: #f7ead8;
+  --muted: #b9b0a4;
+  --gold: #dba85a;
+  --green: #2fbf7a;
+  --danger: #9c2f2f;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  color: var(--text);
+  background:
+    linear-gradient(180deg, rgba(8, 11, 18, 0.94), #080b12 40%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 120px),
+    #080b12;
+  font-family: var(--font-body);
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 26px clamp(16px, 3vw, 44px) 34px;
+}
+
+.sky-app-shell {
+  width: min(1500px, 100%);
+  padding-top: 16px;
+}
+
+.hero-header {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 190px) 1fr minmax(120px, 190px) auto;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  min-height: 128px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sky-app-shell .hero-header {
+  grid-template-columns: auto 1fr auto;
+  min-height: 76px;
+}
+
+.sky-app-shell .person-block {
+  display: none;
+}
+
+.sky-app-shell .seal {
+  width: 56px;
+}
+
+.sky-app-shell .title-block {
+  text-align: left;
+}
+
+.sky-app-shell .title-block p {
+  font-size: 0.96rem;
+}
+
+.sky-app-shell .title-block h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 0.88;
+}
+
+.seal {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  aspect-ratio: 1;
+  color: var(--gold);
+  border: 1px solid rgba(219, 168, 90, 0.58);
+  border-radius: 50%;
+  box-shadow: inset 0 0 30px rgba(219, 168, 90, 0.08);
+}
+
+.person-block {
+  display: grid;
+  gap: 5px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+
+.person-block.align-right {
+  padding-right: 16px;
+  padding-left: 0;
+  text-align: right;
+  border-right: 1px solid var(--line);
+  border-left: 0;
+}
+
+.person-block span,
+.person-block small,
+.section-kicker {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.person-block small,
+.natal-card-header strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.person-block.align-right small {
+  justify-content: flex-end;
+}
+
+.person-block strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.header-actions {
+  display: grid;
+  gap: 8px;
+  min-width: 144px;
+}
+
+.header-actions .tool-button {
+  width: 100%;
+}
+
+.zodiac-icon {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+.zodiac-icon path,
+.wheel-zodiac-glyph path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.title-block {
+  text-align: center;
+}
+
+.title-block p {
+  margin: 0 0 4px;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  text-transform: uppercase;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 7vw, 5.9rem);
+  font-weight: 600;
+  line-height: 0.82;
+}
+
+.tool-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  gap: 9px;
+  padding: 0 16px;
+  color: #fbe3b3;
+  background: rgba(219, 168, 90, 0.08);
+  border: 1px solid rgba(219, 168, 90, 0.48);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.tool-button:hover {
+  background: rgba(219, 168, 90, 0.14);
+  border-color: rgba(219, 168, 90, 0.78);
+  transform: translateY(-1px);
+}
+
+.tool-button.ghost {
+  min-height: 36px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--line-cool);
+}
+
+.report-selector {
+  display: grid;
+  grid-template-columns: auto minmax(240px, 440px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line-cool);
+  border-radius: 8px;
+}
+
+.report-selector > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.report-selector select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 36px 0 12px;
+  color: var(--text);
+  background: #0d1420;
+  border: 1px solid rgba(219, 168, 90, 0.34);
+  border-radius: 7px;
+  font: inherit;
+}
+
+.data-quality-notice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 24px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  color: #d8d4cb;
+  background: rgba(95, 160, 120, 0.07);
+  border: 1px solid rgba(116, 179, 107, 0.25);
+  border-radius: 8px;
+}
+
+.data-quality-notice strong {
+  color: #bee7a9;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.data-quality-notice ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.view-selector {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0 22px;
+  padding: 8px;
+  background: rgba(8, 11, 18, 0.88);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  backdrop-filter: blur(14px);
+}
+
+.view-selector button {
+  display: grid;
+  gap: 3px;
+  min-height: 54px;
+  padding: 9px 12px;
+  color: var(--muted);
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.view-selector button:hover,
+.view-selector button.active {
+  color: var(--text);
+  background: rgba(219, 168, 90, 0.1);
+  border-color: rgba(219, 168, 90, 0.44);
+}
+
+.view-selector span {
+  font-family: var(--font-display);
+  font-size: clamp(0.96rem, 1.1vw, 1.1rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.view-selector small {
+  color: inherit;
+  font-size: clamp(0.65rem, 0.8vw, 0.72rem);
+  font-weight: 700;
+  opacity: 0.76;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 26px 0 20px;
+}
+
+.score-card,
+.connection-section,
+.synthesis-card,
+.payload-card,
+.insight-panel,
+.geometry-section,
+.overlay-panel {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--tint, #101724) 34%, transparent), transparent 42%),
+    var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent, #dba85a) 34%, var(--line));
+  border-radius: 8px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.22);
+}
+
+.score-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  min-height: 146px;
+  padding: 22px;
+}
+
+.score-icon,
+.section-icon {
+  display: grid;
+  place-items: center;
+  color: var(--accent-light);
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.score-icon {
+  width: 58px;
+  height: 58px;
+}
+
+.score-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.score-topline h2,
+.section-title,
+.synthesis-card h2,
+.info-box h3 {
+  margin: 0;
+  color: var(--accent-light);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.score-topline h2 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.score-topline strong,
+.section-score,
+.synthesis-card aside strong {
+  color: var(--accent-light);
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score-topline span,
+.section-score small,
+.synthesis-card aside small {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.score-bar {
+  position: relative;
+  height: 12px;
+  margin: 16px 0;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  border-radius: 999px;
+}
+
+.score-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  border-radius: inherit;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: width 800ms ease;
+}
+
+.score-content p,
+.definition,
+.synthesis-card p,
+.indicator-row p {
+  color: color-mix(in srgb, var(--accent-light, #f0c981) 18%, #ded3c4);
+  line-height: 1.65;
+}
+
+.score-content p {
+  margin: 0;
+}
+
+.natal-section,
+.synastry-report {
+  margin: 24px 0;
+}
+
+.natal-section > .panel-heading,
+.synastry-report > .panel-heading {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.natal-stack {
+  display: grid;
+  gap: 20px;
+}
+
+.natal-card,
+.fixed-cross-panel,
+.info-panel,
+.list-panel {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--panel-bg, var(--theme-color, #dba85a)) 28%, transparent), transparent 46%),
+    radial-gradient(circle at 92% 12%, color-mix(in srgb, var(--panel-color, var(--theme-color, #dba85a)) 10%, transparent), transparent 30%),
+    var(--surface);
+  border: 1px solid color-mix(in srgb, var(--panel-color, var(--theme-color, #dba85a)) 30%, var(--line));
+  border-radius: 8px;
+}
+
+.natal-card {
+  --panel-color: var(--theme-color, var(--gold));
+  --panel-light: var(--theme-light, #f0c981);
+  --panel-copy: var(--theme-copy, #ded3c4);
+  padding: 22px;
+  box-shadow:
+    0 20px 70px rgba(0, 0, 0, 0.28),
+    inset 4px 0 0 color-mix(in srgb, var(--theme-color, #dba85a) 78%, transparent);
+}
+
+.natal-card-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 18px;
+  align-items: center;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--theme-color, #dba85a) 34%, var(--line-cool));
+}
+
+.natal-card-header span {
+  grid-column: 1 / -1;
+  color: var(--theme-light, var(--gold));
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.natal-card-header h2 {
+  margin: 0;
+  color: color-mix(in srgb, var(--theme-light, #f7ead8) 38%, var(--text));
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 0.9;
+  text-shadow: 0 0 34px color-mix(in srgb, var(--theme-color, #dba85a) 22%, transparent);
+}
+
+.natal-card-header strong {
+  color: var(--theme-light, var(--gold));
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  white-space: nowrap;
+}
+
+.natal-profile-grid,
+.synastry-info-grid,
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.synastry-info-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 16px 0;
+}
+
+.analysis-grid {
+  align-items: start;
+  margin: 16px 0;
+}
+
+.analysis-grid .list-panel {
+  height: 100%;
+  margin-bottom: 0;
+}
+
+.info-panel,
+.list-panel {
+  position: relative;
+  padding: 18px;
+  overflow: hidden;
+}
+
+.info-panel::before,
+.list-panel::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  content: '';
+  background: linear-gradient(180deg, var(--panel-light, #f0c981), var(--panel-color, #dba85a));
+  opacity: 0.88;
+}
+
+.info-panel h3,
+.list-panel h3,
+.fixed-cross-details h3 {
+  margin: 0 0 10px;
+  color: var(--panel-light, var(--gold));
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.info-panel p,
+.list-panel p,
+.list-panel li,
+.fixed-cross-details p {
+  color: var(--panel-copy, #ded3c4);
+  line-height: 1.62;
+}
+
+.list-panel li::marker {
+  color: var(--panel-color, var(--gold));
+}
+
+.info-panel p {
+  margin: 0;
+}
+
+.list-panel {
+  margin-bottom: 14px;
+}
+
+.list-panel ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.structured-list,
+.star-list {
+  display: grid;
+  gap: 10px;
+}
+
+.structured-list article,
+.star-list article,
+.fixed-cross-details article {
+  padding: 13px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--panel-color, #dba85a) 8%, transparent), transparent 56%),
+    rgba(255, 255, 255, 0.026);
+  border: 1px solid color-mix(in srgb, var(--panel-color, #dba85a) 26%, var(--line-cool));
+  border-radius: 8px;
+}
+
+.structured-list strong,
+.star-list strong,
+.fixed-cross-details strong {
+  display: block;
+  color: color-mix(in srgb, var(--panel-light, #f0c981) 28%, var(--text));
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  line-height: 1.08;
+}
+
+.structured-list span,
+.star-list small,
+.star-list span,
+.fixed-cross-details span {
+  display: block;
+  margin: 5px 0;
+  color: var(--panel-color, var(--gold));
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.structured-list p,
+.star-list p,
+.fixed-cross-details p {
+  margin: 7px 0 0;
+  color: var(--panel-copy, #ded3c4);
+  font-size: 0.92rem;
+}
+
+.natal-card .geometry-section {
+  margin: 18px 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.fixed-cross-panel {
+  --accent: var(--gold);
+  --accent-light: #f0c981;
+  --tint: #111018;
+  margin: 16px 0;
+  padding: 22px;
+}
+
+.fixed-cross-layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.fixed-cross-diagram {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  min-height: 460px;
+  padding: 18px;
+  background:
+    radial-gradient(circle at center, rgba(219, 168, 90, 0.12), transparent 32%),
+    rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--line-cool);
+  border-radius: 8px;
+}
+
+.fixed-sign {
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  padding: 14px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--sign-color, #dba85a) 13%, transparent), transparent 56%),
+    rgba(8, 11, 18, 0.78);
+  border: 1px solid color-mix(in srgb, var(--sign-color, #dba85a) 38%, rgba(219, 168, 90, 0.18));
+  border-radius: 8px;
+}
+
+.fixed-sign.leone {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.fixed-sign.scorpione {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.fixed-sign.toro {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.fixed-sign.acquario {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.fixed-sign span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sign-color, var(--gold));
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.fixed-sign span b {
+  min-width: 30px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.fixed-sign small {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.fixed-sign strong {
+  color: #f7ead8;
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.cross-line,
+.cross-core {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  background: color-mix(in srgb, var(--gold) 42%, transparent);
+}
+
+.cross-line.vertical {
+  width: 2px;
+  height: 68%;
+  transform: translate(-50%, -50%);
+}
+
+.cross-line.horizontal {
+  width: 68%;
+  height: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.cross-core {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 24px rgba(219, 168, 90, 0.32);
+}
+
+.fixed-cross-details {
+  display: grid;
+  gap: 12px;
+}
+
+.insight-panel,
+.geometry-section,
+.overlay-panel {
+  --accent: var(--gold);
+  --accent-light: #f0c981;
+  --tint: #101018;
+  margin: 16px 0;
+  padding: 22px;
+}
+
+.panel-heading {
+  display: grid;
+  gap: 5px;
+  max-width: 900px;
+  margin-bottom: 18px;
+}
+
+.panel-heading span,
+.geometry-meta {
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.panel-heading h2,
+.geometry-copy h2,
+.overlay-column h2 {
+  margin: 0;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.panel-heading p,
+.geometry-copy p,
+.geometry-copy strong,
+.overlay-column li,
+.aspect-card p {
+  color: color-mix(in srgb, var(--accent-light, var(--geo-color, var(--gold))) 18%, #ded3c4);
+  line-height: 1.62;
+}
+
+.panel-heading p {
+  margin: 0;
+}
+
+.aspect-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.aspect-card {
+  --panel-color: #dba85a;
+  --panel-light: #f0c981;
+  --panel-copy: #ded3c4;
+  display: grid;
+  gap: 12px;
+  min-height: 190px;
+  padding: 17px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--panel-color) 13%, transparent), transparent 52%),
+    rgba(255, 255, 255, 0.026);
+  border: 1px solid color-mix(in srgb, var(--panel-color) 34%, var(--line-cool));
+  border-radius: 8px;
+}
+
+.aspect-card.CONG {
+  --panel-color: #f0c981;
+  --panel-light: #fff0b8;
+  --panel-copy: #f1dfbd;
+}
+
+.aspect-card.OPP {
+  --panel-color: #ff8a6d;
+  --panel-light: #ffc0a8;
+  --panel-copy: #f1d5cc;
+}
+
+.aspect-card.QUAD {
+  --panel-color: #d8a7ff;
+  --panel-light: #ead1ff;
+  --panel-copy: #eadcf7;
+}
+
+.aspect-card.TRIG,
+.aspect-card.SEST {
+  --panel-color: #22d3ee;
+  --panel-light: #a5f3fc;
+  --panel-copy: #d5f7f7;
+}
+
+.aspect-card.QUINC,
+.aspect-card.QUINT,
+.aspect-card.BIQUINT,
+.aspect-card.SESQ {
+  --panel-color: #74b36b;
+  --panel-light: #bee7a9;
+  --panel-copy: #dcefd0;
+}
+
+.aspect-card.karmico {
+  --panel-color: #d8a7ff;
+  --panel-light: #ead1ff;
+  --panel-copy: #eadcf7;
+}
+
+.aspect-card.asse,
+.aspect-card.vocazione {
+  --panel-color: #7dd3fc;
+  --panel-light: #c2ecff;
+  --panel-copy: #d6f3ff;
+}
+
+.aspect-card.attrazione {
+  --panel-color: #ff9f43;
+  --panel-light: #ffd08a;
+  --panel-copy: #ffe2c5;
+}
+
+.aspect-card.elettrico {
+  --panel-color: #22d3ee;
+  --panel-light: #a5f3fc;
+  --panel-copy: #d5f7f7;
+}
+
+.aspect-card.profondo {
+  --panel-color: #38bdf8;
+  --panel-light: #a5e8ff;
+  --panel-copy: #cceffc;
+}
+
+.aspect-card.armonia,
+.aspect-card.comunicazione {
+  --panel-color: #2dd4bf;
+  --panel-light: #b5f5e9;
+  --panel-copy: #d7f5ef;
+}
+
+.aspect-card.destino,
+.aspect-card.evoluzione {
+  --panel-color: #f0c981;
+  --panel-light: #fff0b8;
+  --panel-copy: #f1dfbd;
+}
+
+.aspect-card strong {
+  display: block;
+  margin-bottom: 6px;
+  color: color-mix(in srgb, var(--panel-light) 34%, var(--text));
+  font-family: var(--font-display);
+  font-size: 1.34rem;
+  line-height: 1.05;
+}
+
+.aspect-card span {
+  color: color-mix(in srgb, var(--panel-color) 36%, var(--muted));
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.aspect-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.aspect-card-meta .force-dots {
+  min-width: 0;
+  gap: 6px;
+}
+
+.aspect-card-meta .force-dots span {
+  width: 9px;
+  height: 9px;
+}
+
+.aspect-card p {
+  margin: 0;
+  color: var(--panel-copy);
+  font-size: 0.92rem;
+}
+
+.geometry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.geometry-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 360px);
+  gap: 18px;
+  align-items: center;
+  min-height: 410px;
+  padding: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 35%, color-mix(in srgb, var(--geo-color) 16%, transparent), transparent 42%),
+    rgba(255, 255, 255, 0.024);
+  border: 1px solid color-mix(in srgb, var(--geo-color) 48%, var(--line-cool));
+  border-radius: 8px;
+}
+
+.geometry-copy {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.geometry-copy h2 {
+  color: var(--geo-color);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+}
+
+.geometry-copy p,
+.geometry-copy strong {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.geometry-copy p {
+  color: color-mix(in srgb, var(--geo-color) 24%, #ded3c4);
+}
+
+.geometry-copy strong {
+  color: color-mix(in srgb, var(--geo-color) 32%, #f0d6a4);
+}
+
+.aspect-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.aspect-chip-list span {
+  padding: 7px 9px;
+  color: #e6d6c4;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid color-mix(in srgb, var(--geo-color) 32%, var(--line-cool));
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.zodiac-wheel {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1;
+  justify-self: end;
+  filter: drop-shadow(0 16px 34px rgba(0, 0, 0, 0.28));
+}
+
+.wheel-bg {
+  fill: rgba(7, 12, 19, 0.96);
+  stroke: rgba(219, 168, 90, 0.5);
+  stroke-width: 1.3;
+}
+
+.wheel-inner {
+  fill: rgba(8, 11, 18, 0.74);
+  stroke: rgba(148, 181, 205, 0.2);
+  stroke-width: 1;
+}
+
+.wheel-mark,
+.wheel-pointer {
+  stroke: rgba(239, 204, 143, 0.22);
+  stroke-width: 1;
+}
+
+.wheel-sign {
+  fill: var(--sign-color, rgba(247, 234, 216, 0.72));
+  font-family: var(--font-body);
+  font-weight: 900;
+}
+
+.wheel-sign.code {
+  font-size: 8.4px;
+  letter-spacing: 0;
+}
+
+.wheel-zodiac-glyph {
+  color: var(--sign-color, #f0c981);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 50%, transparent));
+}
+
+.wheel-zodiac-glyph path {
+  stroke-width: 2.2;
+}
+
+.wheel-sign.element {
+  fill: rgba(247, 234, 216, 0.64);
+  font-size: 4.9px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.wheel-aspect {
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.wheel-point {
+  fill: #f0c981;
+  stroke: #080b12;
+  stroke-width: 2.5;
+}
+
+.wheel-point[data-owner='Nives'] {
+  fill: #22d3ee;
+}
+
+.wheel-point.apex {
+  fill: var(--geo-color);
+  stroke: #f7ead8;
+  stroke-width: 2;
+}
+
+.wheel-point-label {
+  fill: #f7ead8;
+  font-family: var(--font-body);
+  font-size: 8.2px;
+  font-weight: 800;
+}
+
+.wheel-core {
+  fill: var(--geo-color);
+}
+
+.overlay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.overlay-column {
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.024);
+  border: 1px solid var(--line-cool);
+  border-radius: 8px;
+}
+
+.overlay-column h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+}
+
+.overlay-column ul {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding-left: 18px;
+}
+
+.report-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.section-toggle,
+.payload-header {
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.section-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(1.35rem, 2vw, 1.95rem);
+  text-align: left;
+}
+
+.section-title small {
+  display: block;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.section-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+}
+
+.section-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chevron {
+  color: var(--gold);
+  transition: transform 180ms ease;
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+.section-body {
+  padding: 0 20px 20px;
+}
+
+.definition {
+  max-width: 920px;
+  margin: 0 0 18px;
+  font-size: 1.02rem;
+}
+
+.indicator-list {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line-cool);
+  border-radius: 8px;
+}
+
+.indicator-row {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.2fr) 82px 82px 130px minmax(260px, 1.8fr);
+  gap: 18px;
+  align-items: center;
+  min-height: 92px;
+  padding: 16px 18px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent, #dba85a) 9%, transparent), transparent 34%),
+    rgba(255, 255, 255, 0.018);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent, #dba85a) 18%, var(--line-cool));
+}
+
+.indicator-row:last-child {
+  border-bottom: 0;
+}
+
+.indicator-row strong {
+  display: block;
+  margin-bottom: 5px;
+  color: color-mix(in srgb, var(--accent-light, #f0c981) 30%, var(--text));
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  line-height: 1.05;
+}
+
+.indicator-row span,
+.metric span {
+  color: color-mix(in srgb, var(--accent-light, #f0c981) 18%, #d4c7b8);
+}
+
+.metric small {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.indicator-row p {
+  margin: 0;
+  color: color-mix(in srgb, var(--accent-light, #f0c981) 16%, #ded3c4);
+  font-size: 0.92rem;
+}
+
+.force-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 116px;
+}
+
+.force-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.force-dots .filled {
+  background: var(--accent-light);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+.shadow-gift {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.info-box {
+  min-height: 178px;
+  padding: 20px;
+  border: 1px solid var(--line-cool);
+  border-radius: 8px;
+}
+
+.info-box.shadow {
+  background: linear-gradient(135deg, rgba(156, 47, 47, 0.18), rgba(12, 17, 27, 0.72));
+}
+
+.info-box.gift {
+  background: linear-gradient(135deg, rgba(47, 191, 122, 0.16), rgba(12, 17, 27, 0.72));
+}
+
+.info-box h3 {
+  color: var(--gold);
+  font-size: 1.48rem;
+}
+
+.info-box ul {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0 0 0 18px;
+  color: #ded3c4;
+  line-height: 1.55;
+}
+
+.synthesis-card {
+  --accent: var(--gold);
+  --accent-light: #f0c981;
+  --tint: #14100b;
+  display: grid;
+  grid-template-columns: auto 1fr minmax(140px, 190px);
+  gap: 24px;
+  align-items: center;
+  margin: 18px 0;
+  padding: 24px;
+}
+
+.synthesis-mark {
+  display: grid;
+  place-items: center;
+  width: 86px;
+  aspect-ratio: 1;
+  color: var(--gold);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.synthesis-card h2 {
+  color: var(--gold);
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+}
+
+.synthesis-card p {
+  margin: 6px 0 12px;
+}
+
+.synthesis-card strong {
+  color: #f0d6a4;
+  line-height: 1.5;
+}
+
+.synthesis-card aside {
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+  text-align: right;
+}
+
+.synthesis-card aside span {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.synthesis-card aside strong {
+  color: var(--gold);
+  font-size: 3.2rem;
+}
+
+.payload-card {
+  --accent: #dba85a;
+  --accent-light: #f0c981;
+  --tint: #0e1218;
+  overflow: hidden;
+}
+
+.payload-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+.payload-header span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f3d39b;
+  font-weight: 700;
+}
+
+.payload-body {
+  padding: 0 18px 18px;
+}
+
+.payload-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+pre {
+  max-height: 420px;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  color: #d7e8ee;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--line-cool);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+footer {
+  padding: 26px 0 4px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sky-mode {
+  min-height: calc(100svh - 230px);
+  margin: 22px 0 8px;
+}
+
+.sky-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.sky-toolbar > div:first-child {
+  min-width: 0;
+}
+
+.sky-toolbar span,
+.sky-legend span,
+.sky-range span {
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.sky-toolbar h2 {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 0.92;
+}
+
+.sky-status-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.sky-status-grid span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 10px;
+  color: #f7ead8;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-cool);
+  border-radius: 999px;
+}
+
+.sky-viewport {
+  position: relative;
+  min-height: min(760px, calc(100svh - 290px));
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(34, 211, 238, 0.16), transparent 30%),
+    radial-gradient(circle at 26% 75%, rgba(96, 165, 250, 0.13), transparent 34%),
+    linear-gradient(180deg, #070a12 0%, #090b12 58%, #040508 100%);
+  border: 1px solid rgba(219, 168, 90, 0.34);
+  border-radius: 8px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
+  isolation: isolate;
+}
+
+.sky-camera,
+.sky-fallback,
+.sky-vignette,
+.sky-constellation-map,
+.sky-aspect-map {
+  position: absolute;
+  inset: 0;
+}
+
+.sky-camera {
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 260ms ease;
+}
+
+.sky-viewport.camera-on .sky-camera {
+  opacity: 0.74;
+}
+
+.sky-fallback {
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(8, 11, 18, 0.02), rgba(8, 11, 18, 0.24)),
+    radial-gradient(circle at 72% 18%, rgba(240, 201, 129, 0.16), transparent 22%);
+}
+
+.sky-fallback span {
+  position: absolute;
+  left: var(--star-x);
+  top: var(--star-y);
+  width: var(--star-size);
+  aspect-ratio: 1;
+  background: #f7ead8;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(247, 234, 216, 0.78);
+  opacity: 0.58;
+  animation: twinkle 2.8s ease-in-out infinite;
+  animation-delay: var(--star-delay);
+}
+
+.sky-vignette {
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, transparent 42%, rgba(4, 5, 8, 0.62) 100%),
+    linear-gradient(180deg, rgba(8, 11, 18, 0.2), transparent 28%, rgba(8, 11, 18, 0.44));
+}
+
+.sky-constellation-map {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sky-constellation-map line {
+  stroke-width: 0.18;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.sky-aspect-map {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.sky-aspect-map line {
+  stroke-width: 0.24;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 7px currentColor);
+}
+
+.sky-zodiac-marker,
+.sky-real-star,
+.sky-fixed-star,
+.sky-body-marker {
+  position: absolute;
+  left: var(--sky-x);
+  top: var(--sky-y);
+  opacity: var(--sky-opacity);
+  transform: translate(-50%, -50%);
+  animation: skyReveal 640ms ease both, skyFloat 4.8s ease-in-out infinite;
+  animation-delay: var(--sky-delay), calc(var(--sky-delay) + 0.2s);
+  will-change: left, top, opacity, transform;
+}
+
+.sky-real-star {
+  z-index: 5;
+  width: var(--star-size);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.sky-real-star span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #f7ead8;
+  border: 1px solid color-mix(in srgb, var(--sign-color, #f0c981) 64%, #f7ead8);
+  border-radius: 50%;
+  box-shadow:
+    0 0 8px rgba(247, 234, 216, 0.82),
+    0 0 18px color-mix(in srgb, var(--sign-color, #f0c981) 42%, transparent);
+}
+
+.sky-zodiac-marker {
+  z-index: 7;
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 86px;
+  padding: 4px 6px;
+  color: var(--sign-color, #f0c981);
+  text-align: center;
+}
+
+.sky-zodiac-marker > * {
+  position: relative;
+  z-index: 1;
+}
+
+.sky-zodiac-marker em {
+  color: color-mix(in srgb, var(--sign-color, #f0c981) 32%, #fff7e8);
+  font-family: var(--font-display);
+  font-size: clamp(1.24rem, 4vw, 2.3rem);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 0.9;
+  text-shadow:
+    0 0 10px rgba(8, 11, 18, 0.92),
+    0 0 26px color-mix(in srgb, var(--sign-color, #f0c981) 78%, transparent);
+  animation: namePulse 2.8s ease-in-out infinite;
+}
+
+.sky-zodiac-marker b {
+  color: var(--sign-color, #f0c981);
+  font-family: var(--font-body);
+  font-size: clamp(0.82rem, 2.2vw, 1.08rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  text-shadow:
+    0 0 10px rgba(8, 11, 18, 0.95),
+    0 0 20px color-mix(in srgb, var(--sign-color, #f0c981) 72%, transparent);
+}
+
+.sky-zodiac-marker .zodiac-icon {
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--sign-color, #f0c981) 72%, transparent));
+}
+
+.zodiac-constellation {
+  width: clamp(58px, 12vw, 96px);
+  height: auto;
+  overflow: visible;
+  color: var(--sign-color, #f0c981);
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--sign-color, #f0c981) 70%, transparent));
+}
+
+.zodiac-constellation line {
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  opacity: 0.68;
+}
+
+.zodiac-constellation circle {
+  fill: #f7ead8;
+  stroke: currentColor;
+  stroke-width: 0.95;
+}
+
+.zodiac-constellation text {
+  fill: currentColor;
+  font-family: var(--font-body);
+  font-size: 8.8px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.sky-zodiac-marker small {
+  color: color-mix(in srgb, var(--sign-color, #f0c981) 42%, rgba(247, 234, 216, 0.72));
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.sky-zodiac-marker.solar-active {
+  z-index: 9;
+  min-width: 118px;
+  padding: 9px 10px 8px;
+  background:
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--sign-color, #f0c981) 34%, transparent), transparent 58%),
+    rgba(8, 11, 18, 0.58);
+  border: 1px solid color-mix(in srgb, var(--sign-color, #f0c981) 48%, transparent);
+  border-radius: 999px;
+  box-shadow:
+    0 0 34px color-mix(in srgb, var(--sign-color, #f0c981) 30%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--sign-color, #f0c981) 10%, transparent);
+  backdrop-filter: blur(5px);
+}
+
+.sky-zodiac-marker.solar-active::before {
+  position: absolute;
+  z-index: 0;
+  inset: 50% auto auto 50%;
+  width: 112px;
+  aspect-ratio: 1;
+  content: '';
+  background: radial-gradient(circle, color-mix(in srgb, var(--sign-color, #f0c981) 28%, transparent), transparent 64%);
+  border: 1px solid color-mix(in srgb, var(--sign-color, #f0c981) 24%, transparent);
+  border-radius: 50%;
+  transform: translate(-50%, -46%);
+  animation: solarHalo 3.6s ease-in-out infinite;
+}
+
+.sky-fixed-star {
+  z-index: 6;
+  display: grid;
+  gap: 2px;
+  min-width: 96px;
+  padding-left: 18px;
+}
+
+.sky-fixed-star > span {
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 10px;
+  aspect-ratio: 1;
+  background: #f7ead8;
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(247, 234, 216, 0.92);
+}
+
+.sky-fixed-star.nives > span {
+  background: #22d3ee;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.88);
+}
+
+.sky-fixed-star strong {
+  color: #f7ead8;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1;
+}
+
+.sky-fixed-star small {
+  color: rgba(247, 234, 216, 0.68);
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.sky-body-marker {
+  z-index: 5;
+  display: grid;
+  gap: 3px;
+  min-width: 76px;
+  padding: 8px 10px;
+  color: #f0c981;
+  text-align: center;
+  background: rgba(8, 11, 18, 0.6);
+  border: 1px solid rgba(240, 201, 129, 0.32);
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.sky-body-marker.nives {
+  color: #22d3ee;
+  border-color: rgba(34, 211, 238, 0.42);
+}
+
+.sky-body-marker span {
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.sky-body-marker small {
+  color: rgba(247, 234, 216, 0.74);
+  font-size: 0.64rem;
+  font-weight: 800;
+}
+
+.sky-reticle {
+  position: absolute;
+  z-index: 6;
+  inset: 50% auto auto 50%;
+  width: min(42vw, 290px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  border: 1px solid rgba(240, 201, 129, 0.18);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sky-reticle::before,
+.sky-reticle::after,
+.sky-reticle span {
+  position: absolute;
+  content: '';
+  background: rgba(240, 201, 129, 0.24);
+}
+
+.sky-reticle::before {
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+}
+
+.sky-reticle::after {
+  top: 10%;
+  left: 50%;
+  width: 1px;
+  height: 80%;
+}
+
+.sky-reticle span {
+  inset: 50% auto auto 50%;
+  width: 9px;
+  aspect-ratio: 1;
+  background: rgba(240, 201, 129, 0.78);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 22px rgba(240, 201, 129, 0.62);
+}
+
+.sky-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(8, 11, 18, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.sky-toggle,
+.sky-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  gap: 8px;
+  padding: 0 12px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-cool);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.sky-toggle.active {
+  color: #f7ead8;
+  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.42);
+}
+
+.sky-icon-button {
+  width: 42px;
+  padding: 0;
+  color: #f0c981;
+}
+
+.sky-range {
+  display: grid;
+  gap: 6px;
+  min-width: min(220px, 100%);
+  margin-left: 0;
+}
+
+.sky-range.heading-range {
+  margin-left: auto;
+}
+
+.sky-range input {
+  accent-color: var(--gold);
+}
+
+.sky-range input:disabled {
+  opacity: 0.42;
+}
+
+.sky-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sky-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 11px;
+  color: #ded3c4;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--sign-color, #dba85a) 10%, transparent), transparent),
+    rgba(255, 255, 255, 0.035);
+  border: 1px solid color-mix(in srgb, var(--sign-color, #dba85a) 32%, var(--line-cool));
+  border-radius: 999px;
+}
+
+.sky-legend b {
+  color: var(--sign-color, var(--gold));
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.86);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes skyReveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.92);
+  }
+
+  to {
+    opacity: var(--sky-opacity);
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes skyFloat {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+
+  50% {
+    margin-top: -8px;
+  }
+}
+
+@keyframes namePulse {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.86;
+  }
+
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+@keyframes solarHalo {
+  0%,
+  100% {
+    opacity: 0.46;
+    transform: translate(-50%, -46%) scale(0.92);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -46%) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero-header {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .person-block,
+  .person-block.align-right {
+    display: none;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .view-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .aspect-card-grid,
+  .geometry-grid,
+  .overlay-grid,
+  .natal-profile-grid,
+  .synastry-info-grid,
+  .analysis-grid,
+  .fixed-cross-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .geometry-card {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 330px);
+  }
+
+  .indicator-row {
+    grid-template-columns: 1fr 72px 72px 122px;
+  }
+
+  .indicator-row p {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 12px 10px 24px;
+  }
+
+  .hero-header {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 14px;
+    padding-bottom: 20px;
+  }
+
+  .seal {
+    width: 64px;
+  }
+
+  .title-block h1 {
+    font-size: clamp(2.7rem, 14vw, 4.2rem);
+  }
+
+  .export-button {
+    width: 100%;
+  }
+
+  .header-actions {
+    grid-template-columns: 1fr 0.72fr;
+    width: 100%;
+  }
+
+  .report-selector,
+  .data-quality-notice {
+    grid-template-columns: 1fr;
+  }
+
+  .view-selector {
+    position: sticky;
+    top: 0;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+
+  .view-selector button:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .score-card {
+    grid-template-columns: 1fr;
+  }
+
+  .insight-panel,
+  .geometry-section,
+  .overlay-panel {
+    padding: 16px;
+  }
+
+  .natal-card,
+  .fixed-cross-panel,
+  .info-panel,
+  .list-panel {
+    padding: 16px;
+  }
+
+  .natal-card-header {
+    grid-template-columns: 1fr;
+  }
+
+  .natal-card-header strong {
+    white-space: normal;
+  }
+
+  .fixed-cross-diagram {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    min-height: 0;
+    gap: 10px;
+  }
+
+  .fixed-sign.leone,
+  .fixed-sign.scorpione,
+  .fixed-sign.toro,
+  .fixed-sign.acquario {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .cross-line,
+  .cross-core {
+    display: none;
+  }
+
+  .geometry-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 14px;
+  }
+
+  .zodiac-wheel {
+    justify-self: center;
+    max-width: 320px;
+  }
+
+  .section-toggle {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .section-score {
+    font-size: 1.85rem;
+  }
+
+  .indicator-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .indicator-row > div:first-child,
+  .indicator-row p {
+    grid-column: 1 / -1;
+  }
+
+  .force-dots {
+    grid-column: 1 / -1;
+  }
+
+  .shadow-gift,
+  .synthesis-card {
+    grid-template-columns: 1fr;
+  }
+
+  .synthesis-card aside {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .payload-actions {
+    flex-direction: column;
+  }
+
+  .sky-app-shell .hero-header {
+    grid-template-columns: auto 1fr;
+    justify-items: stretch;
+    gap: 10px 12px;
+    padding-bottom: 12px;
+  }
+
+  .sky-app-shell .seal {
+    width: 48px;
+  }
+
+  .sky-app-shell .title-block h1 {
+    font-size: clamp(2rem, 10vw, 2.8rem);
+  }
+
+  .sky-app-shell .export-button {
+    grid-column: 1 / -1;
+    min-height: 38px;
+  }
+
+  .sky-app-shell .view-selector {
+    margin: 12px 0 16px;
+  }
+
+  .sky-mode {
+    min-height: calc(100svh - 170px);
+    margin-top: 14px;
+  }
+
+  .sky-toolbar {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .sky-status-grid {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .sky-status-grid span {
+    flex: 1 1 130px;
+  }
+
+  .sky-viewport {
+    min-height: min(680px, calc(100svh - 270px));
+  }
+
+  .sky-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sky-controls .tool-button,
+  .sky-toggle,
+  .sky-icon-button {
+    width: 100%;
+  }
+
+  .sky-range {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+
+  .sky-zodiac-marker {
+    min-width: 74px;
+  }
+
+  .sky-zodiac-marker.solar-active {
+    min-width: 104px;
+  }
+
+  .zodiac-constellation {
+    width: clamp(52px, 18vw, 78px);
+  }
+
+  .sky-fixed-star {
+    min-width: 82px;
+  }
+
+  .sky-body-marker {
+    min-width: 66px;
+    padding: 7px 8px;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 11mm 10mm 13mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html,
+  body {
+    min-width: 0;
+    color: #17202a;
+    background: #fff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body.pdf-export {
+    font-size: 9.3pt;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-header {
+    display: grid;
+    grid-template-columns: 1fr 2.2fr 1fr;
+    min-height: 0;
+    gap: 8mm;
+    padding: 0 0 7mm;
+    border-color: #c8b17b;
+  }
+
+  .seal,
+  .header-actions,
+  .report-selector,
+  .view-selector,
+  .payload-card,
+  footer {
+    display: none !important;
+  }
+
+  .person-block,
+  .person-block.align-right {
+    display: grid;
+    padding: 0;
+    border: 0;
+  }
+
+  .person-block span,
+  .person-block small {
+    color: #59636e;
+  }
+
+  .person-block strong,
+  .title-block h1 {
+    color: #17202a;
+  }
+
+  .title-block p {
+    color: #8b6526;
+  }
+
+  .title-block h1 {
+    font-size: 31pt;
+  }
+
+  .data-quality-notice {
+    margin: 5mm 0 0;
+    color: #34423a;
+    background: #f5faf6;
+    border-color: #b8ceb9;
+    break-inside: avoid;
+  }
+
+  .natal-section,
+  .synastry-report {
+    margin: 8mm 0 0;
+  }
+
+  .natal-card,
+  .synastry-report {
+    break-before: page;
+  }
+
+  .natal-section:first-of-type .natal-card {
+    break-before: auto;
+  }
+
+  .natal-card,
+  .fixed-cross-panel,
+  .info-panel,
+  .list-panel,
+  .score-card,
+  .connection-section,
+  .synthesis-card,
+  .insight-panel,
+  .geometry-section,
+  .overlay-panel,
+  .geometry-card,
+  .aspect-card,
+  .overlay-column,
+  .structured-list article,
+  .fixed-cross-details article,
+  .indicator-row,
+  .info-box {
+    color: #17202a !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
+  .natal-card,
+  .fixed-cross-panel,
+  .insight-panel,
+  .geometry-section,
+  .overlay-panel,
+  .connection-section,
+  .synthesis-card {
+    border-color: #c9ced3 !important;
+  }
+
+  .panel-heading h2,
+  .geometry-copy h2,
+  .overlay-column h2,
+  .natal-card-header h2,
+  .score-topline h2,
+  .section-title,
+  .synthesis-card h2,
+  .info-panel h3,
+  .list-panel h3,
+  .structured-list strong,
+  .fixed-cross-details strong,
+  .aspect-card strong {
+    color: #17202a !important;
+    text-shadow: none !important;
+  }
+
+  .panel-heading span,
+  .geometry-meta,
+  .section-kicker,
+  .natal-card-header span,
+  .score-content p,
+  .metric small,
+  .fixed-sign small {
+    color: #795a22 !important;
+  }
+
+  .panel-heading p,
+  .geometry-copy p,
+  .geometry-copy strong,
+  .overlay-column li,
+  .aspect-card p,
+  .info-panel p,
+  .list-panel p,
+  .list-panel li,
+  .structured-list p,
+  .fixed-cross-details p,
+  .definition,
+  .indicator-row p,
+  .synthesis-card p,
+  .synthesis-card strong {
+    color: #26323d !important;
+  }
+
+  .summary-grid,
+  .aspect-card-grid,
+  .natal-profile-grid,
+  .analysis-grid,
+  .overlay-grid,
+  .synastry-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .score-card {
+    min-height: 0;
+    padding: 4mm;
+    break-inside: avoid;
+  }
+
+  .score-icon {
+    display: none;
+  }
+
+  .geometry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .geometry-card {
+    grid-template-columns: minmax(0, 1fr) 72mm;
+    min-height: 0;
+    padding: 4mm;
+    border-color: #c9ced3 !important;
+    break-inside: avoid;
+  }
+
+  .zodiac-wheel {
+    width: 70mm;
+    max-width: 70mm;
+    justify-self: end;
+  }
+
+  .wheel-bg,
+  .wheel-inner {
+    fill: #fff;
+  }
+
+  .wheel-mark,
+  .wheel-pointer {
+    stroke: #b7bec5;
+  }
+
+  .wheel-point {
+    stroke: #fff;
+  }
+
+  .fixed-cross-layout {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+
+  .fixed-cross-diagram {
+    min-height: 105mm;
+    background: #fff;
+    border-color: #c9ced3;
+    break-inside: avoid;
+  }
+
+  .fixed-sign strong {
+    color: #26323d;
+  }
+
+  .connection-section,
+  .fixed-cross-panel,
+  .insight-panel,
+  .overlay-panel,
+  .synthesis-card {
+    break-inside: auto;
+  }
+
+  .section-toggle {
+    border-bottom: 1px solid #d2d6da;
+  }
+
+  .indicator-row,
+  .structured-list article,
+  .aspect-card,
+  .fixed-cross-details article,
+  .info-box,
+  .overlay-column {
+    border-color: #d2d6da !important;
+    break-inside: avoid;
+  }
+
+  .indicator-row {
+    grid-template-columns: minmax(0, 1fr) 17mm 17mm 27mm;
+  }
+
+  .shadow-gift {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aspect-chip-list span {
+    color: #26323d;
+    background: #f6f7f8;
+    border-color: #c9ced3;
+  }
+
+  .score-bar {
+    background: #e5e7e9;
+  }
+
+  .score-bar span {
+    box-shadow: none;
+  }
+
+  .geometry-section,
+  .insight-panel,
+  .overlay-panel,
+  .fixed-cross-panel,
+  .connection-section,
+  .synthesis-card {
+    margin: 5mm 0;
+    padding: 5mm;
+  }
+
+  .geometry-card,
+  .aspect-card,
+  .indicator-row,
+  .structured-list article {
+    page-break-inside: avoid;
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sinastria.local/schemas/hermes-report-v2.json",
+  "title": "Hermes Sinastry Webapp Report v2",
+  "type": "object",
+  "required": [
+    "id",
+    "schemaVersion",
+    "reportType",
+    "stato",
+    "metadata",
+    "inputQuality",
+    "calcolo",
+    "persone",
+    "temi",
+    "temiNatali",
+    "sinastria",
+    "aspettiChiave",
+    "overlay",
+    "geometrie",
+    "sezioni",
+    "sintesi"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 3 },
+    "schemaVersion": { "const": "2.0.0" },
+    "reportType": { "const": "synastry_full" },
+    "stato": { "type": "string" },
+    "scoringModelVersion": { "type": "string" },
+    "metadata": { "type": "object" },
+    "inputQuality": {
+      "type": "object",
+      "required": ["status", "warnings"],
+      "properties": {
+        "status": { "enum": ["complete", "partial", "insufficient"] },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "sourceInput": { "type": "object" },
+    "calculationEvidence": { "type": "object" },
+    "calcolo": {
+      "type": "object",
+      "required": ["maxTeorico", "formula", "note"]
+    },
+    "persone": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["nome", "ascendente", "ruolo", "elementi"]
+      }
+    },
+    "temi": {
+      "type": "object",
+      "minProperties": 2,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["punti"],
+        "properties": {
+          "punti": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/point" }
+          }
+        }
+      }
+    },
+    "temiNatali": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/natalTheme" }
+    },
+    "sinastria": {
+      "type": "object",
+      "required": [
+        "titolo",
+        "introduzione",
+        "matriceRelazionale",
+        "pianetiAssiNodi",
+        "caseRelazionali",
+        "geometrieIncrociate",
+        "stelleFisseIncrociate",
+        "stelliumIncrociati",
+        "geometrieCondiviseIds",
+        "attivazioniGeometrieNatali",
+        "stelliumRelazionali",
+        "croceFissa",
+        "stelleFisseCondivise"
+      ]
+    },
+    "aspettiChiave": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tipo", "titolo", "formula", "orb", "forza", "testo"]
+      }
+    },
+    "overlay": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["direzione", "punti"]
+      }
+    },
+    "geometrie": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/geometry" }
+    },
+    "sezioni": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/scoreSection" }
+    },
+    "sintesi": {
+      "type": "object",
+      "required": ["titolo", "testo", "letturaCombinata", "indiceEvoluzione"]
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "required": ["id", "owner", "name", "sign", "degree", "minute", "house", "lon", "label"],
+      "properties": {
+        "id": { "type": "string" },
+        "owner": { "type": "string" },
+        "name": { "type": "string" },
+        "sign": { "type": "string" },
+        "degree": { "type": "number" },
+        "minute": { "type": "number" },
+        "house": { "type": "number" },
+        "lon": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "retrograde": { "type": "boolean" },
+        "label": { "type": "string" }
+      }
+    },
+    "textBlock": {
+      "type": "object",
+      "required": ["titolo", "testo"],
+      "properties": {
+        "titolo": { "type": "string" },
+        "punti": { "type": "array", "items": { "type": "string" } },
+        "testo": { "type": "string" }
+      }
+    },
+    "natalTheme": {
+      "type": "object",
+      "required": [
+        "key",
+        "nome",
+        "ruolo",
+        "ascendente",
+        "profilo",
+        "dominante",
+        "gradiCritici",
+        "relazioniInterne",
+        "caseAssi",
+        "nodiFerite",
+        "stellium",
+        "stelleFisse",
+        "geometrieIds"
+      ]
+    },
+    "geometry": {
+      "type": "object",
+      "required": [
+        "id",
+        "ambito",
+        "tipo",
+        "titolo",
+        "color",
+        "punti",
+        "aspetti",
+        "descrizione",
+        "interpretazione"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "ambito": { "type": "string" },
+        "tipo": { "type": "string" },
+        "titolo": { "type": "string" },
+        "apexId": { "type": ["string", "null"] },
+        "color": { "type": "string" },
+        "punti": { "type": "array", "items": { "$ref": "#/$defs/point" } },
+        "aspetti": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "tipo", "orb"],
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "tipo": {
+                "enum": ["CONG", "OPP", "QUAD", "TRIG", "SEST", "QUINC", "QUINT", "BIQUINT"]
+              },
+              "orb": { "type": "string" }
+            }
+          }
+        },
+        "descrizione": { "type": "string" },
+        "interpretazione": { "type": "string" }
+      }
+    },
+    "scoreSection": {
+      "type": "object",
+      "required": [
+        "tipo",
+        "ordine",
+        "titolo",
+        "punti",
+        "definizione",
+        "livello",
+        "ombra",
+        "dono",
+        "indicatori"
+      ],
+      "properties": {
+        "tipo": {
+          "enum": ["relazioneKarmica", "fiammaGemella", "animaGemella"]
+        },
+        "ordine": { "type": "number" },
+        "punti": { "type": "number", "minimum": 0, "maximum": 130 },
+        "ombra": { "type": "array", "items": { "type": "string" } },
+        "dono": { "type": "array", "items": { "type": "string" } },
+        "indicatori": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["titolo", "aspetto", "orb", "peso", "forza", "testo"]
+          }
+        }
+      }
+    }
+  }
+}
