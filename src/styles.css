@@ -279,6 +279,16 @@ button {
   border: 1px solid var(--line);
   border-radius: 8px;
   backdrop-filter: blur(14px);
+  transform: translateY(0);
+  transform-origin: top center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  will-change: transform, opacity;
+}
+
+.view-selector-hidden {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(calc(-100% - 14px));
 }
 
 .view-selector button {
@@ -436,6 +446,194 @@ button {
 .natal-section,
 .synastry-report {
   margin: 24px 0;
+}
+
+.natal-overview {
+  margin: 18px 0 20px;
+  padding: 20px;
+  background:
+    linear-gradient(135deg, rgba(56, 189, 248, 0.07), transparent 36%),
+    linear-gradient(225deg, rgba(255, 159, 67, 0.07), transparent 38%),
+    rgba(10, 14, 22, 0.7);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.natal-wheel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.natal-wheel-card {
+  --wheel-theme: #38bdf8;
+  display: grid;
+  min-width: 0;
+  padding: 16px;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--wheel-theme) 10%, transparent), transparent 46%),
+    rgba(255, 255, 255, 0.022);
+  border: 1px solid color-mix(in srgb, var(--wheel-theme) 34%, var(--line-cool));
+  border-radius: 8px;
+}
+
+.natal-wheel-card-nives {
+  --wheel-theme: #ff9f43;
+}
+
+.natal-wheel-card header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 12px;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--wheel-theme) 28%, var(--line-cool));
+}
+
+.natal-wheel-card header span {
+  grid-column: 1 / -1;
+  color: color-mix(in srgb, var(--wheel-theme) 72%, #f7ead8);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.natal-wheel-card h3 {
+  margin: 0;
+  color: color-mix(in srgb, var(--wheel-theme) 36%, #f7ead8);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.7rem);
+  line-height: 0.95;
+}
+
+.natal-wheel-card header strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: color-mix(in srgb, var(--wheel-theme) 56%, #f7ead8);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.full-natal-wheel-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding-top: 10px;
+}
+
+.full-natal-wheel {
+  width: min(100%, 430px);
+  max-width: 430px;
+  justify-self: center;
+}
+
+.natal-house-line {
+  stroke: rgba(148, 181, 205, 0.19);
+  stroke-width: 0.8;
+}
+
+.natal-house-line.axis {
+  stroke: color-mix(in srgb, var(--wheel-theme, #dba85a) 54%, rgba(247, 234, 216, 0.2));
+  stroke-width: 1.4;
+}
+
+.natal-house-label {
+  fill: rgba(247, 234, 216, 0.42);
+  font-family: var(--font-body);
+  font-size: 6px;
+  font-weight: 800;
+}
+
+.natal-aspect {
+  stroke-width: 1.15;
+}
+
+.natal-pointer {
+  stroke: rgba(247, 234, 216, 0.2);
+}
+
+.natal-point {
+  fill: var(--wheel-theme, #38bdf8);
+  stroke-width: 1.8;
+}
+
+.natal-point.angle {
+  fill: #f0c981;
+}
+
+.natal-point-label {
+  fill: #f7ead8;
+  font-size: 6.7px;
+  paint-order: stroke;
+  stroke: rgba(8, 11, 18, 0.88);
+  stroke-width: 2px;
+}
+
+.natal-center-disc {
+  fill: rgba(8, 11, 18, 0.9);
+  stroke: color-mix(in srgb, var(--wheel-theme, #dba85a) 52%, transparent);
+}
+
+.natal-center-name {
+  fill: color-mix(in srgb, var(--wheel-theme, #dba85a) 36%, #f7ead8);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.natal-center-meta {
+  fill: rgba(247, 234, 216, 0.48);
+  font-family: var(--font-body);
+  font-size: 4.8px;
+  font-weight: 800;
+}
+
+.natal-wheel-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.natal-wheel-legend span {
+  padding: 5px 7px;
+  color: rgba(247, 234, 216, 0.66);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid color-mix(in srgb, var(--wheel-theme, #dba85a) 22%, var(--line-cool));
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.synastry-depth-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 14px 0;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.026);
+  border: 1px solid var(--line-cool);
+  border-radius: 8px;
+}
+
+.synastry-depth-control > div {
+  display: grid;
+  gap: 3px;
+}
+
+.synastry-depth-control strong {
+  color: #f0c981;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+}
+
+.synastry-depth-control span {
+  color: var(--muted);
+  font-size: 0.78rem;
 }
 
 .natal-section > .panel-heading,
@@ -2016,7 +2214,7 @@ footer {
 
 @media (max-width: 760px) {
   .app-shell {
-    padding: 12px 10px 24px;
+    padding: 10px 7px 22px;
   }
 
   .hero-header {
@@ -2051,31 +2249,198 @@ footer {
   .view-selector {
     position: sticky;
     top: 0;
-    grid-auto-flow: row;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow-x: visible;
-    scroll-snap-type: none;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(118px, 38vw);
+    grid-template-columns: none;
+    gap: 6px;
+    margin: 12px 0 14px;
+    padding: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
   }
 
-  .view-selector button:last-child {
-    grid-column: 1 / -1;
+  .view-selector::-webkit-scrollbar {
+    display: none;
+  }
+
+  .view-selector button {
+    min-height: 46px;
+    padding: 7px 9px;
+    scroll-snap-align: start;
+  }
+
+  .view-selector span {
+    font-size: 0.86rem;
+  }
+
+  .view-selector small {
+    overflow: hidden;
+    font-size: 0.61rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .natal-section,
+  .synastry-report {
+    margin: 16px 0;
+  }
+
+  .natal-section > .panel-heading,
+  .synastry-report > .panel-heading {
+    margin-bottom: 12px;
+    padding: 0 4px 12px;
+  }
+
+  .natal-overview {
+    margin: 12px 0 14px;
+    padding: 11px;
+  }
+
+  .natal-overview > .panel-heading {
+    margin-bottom: 12px;
+  }
+
+  .natal-wheel-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .natal-wheel-card {
+    padding: 10px;
+  }
+
+  .full-natal-wheel {
+    width: min(100%, 355px);
+  }
+
+  .natal-wheel-legend span {
+    padding: 4px 6px;
+    font-size: 0.58rem;
   }
 
   .score-card {
     grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .score-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .summary-grid {
+    gap: 9px;
+    margin: 14px 0;
   }
 
   .insight-panel,
   .geometry-section,
   .overlay-panel {
-    padding: 16px;
+    margin: 11px 0;
+    padding: 11px;
   }
 
   .natal-card,
   .fixed-cross-panel,
   .info-panel,
   .list-panel {
-    padding: 16px;
+    padding: 12px;
+  }
+
+  .natal-card {
+    box-shadow:
+      0 12px 34px rgba(0, 0, 0, 0.22),
+      inset 3px 0 0 color-mix(in srgb, var(--theme-color, #dba85a) 72%, transparent);
+  }
+
+  .natal-stack,
+  .analysis-grid,
+  .synastry-info-grid {
+    gap: 9px;
+  }
+
+  .analysis-grid {
+    margin: 11px 0;
+  }
+
+  .structured-list,
+  .star-list {
+    gap: 7px;
+  }
+
+  .structured-list article,
+  .star-list article,
+  .fixed-cross-details article {
+    padding: 10px;
+  }
+
+  .structured-list strong,
+  .star-list strong,
+  .fixed-cross-details strong {
+    font-size: 1.05rem;
+  }
+
+  .structured-list p,
+  .star-list p,
+  .fixed-cross-details p {
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .info-panel h3,
+  .list-panel h3,
+  .fixed-cross-details h3 {
+    font-size: 1.22rem;
+  }
+
+  .panel-heading {
+    margin-bottom: 12px;
+  }
+
+  .panel-heading h2,
+  .geometry-copy h2,
+  .overlay-column h2 {
+    font-size: clamp(1.42rem, 8vw, 1.9rem);
+  }
+
+  .panel-heading p,
+  .geometry-copy p,
+  .geometry-copy strong,
+  .overlay-column li,
+  .aspect-card p {
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .aspect-card-grid {
+    gap: 8px;
+  }
+
+  .aspect-card {
+    min-height: 0;
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .aspect-card strong {
+    font-size: 1.16rem;
+  }
+
+  .synastry-depth-control {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+    margin: 10px 0;
+    padding: 10px;
+  }
+
+  .synastry-depth-control .tool-button {
+    width: 100%;
   }
 
   .natal-card-header {
@@ -2109,7 +2474,8 @@ footer {
   .geometry-card {
     grid-template-columns: 1fr;
     min-height: 0;
-    padding: 14px;
+    gap: 12px;
+    padding: 10px;
   }
 
   .zodiac-wheel {
@@ -2120,6 +2486,7 @@ footer {
   .section-toggle {
     align-items: flex-start;
     flex-wrap: wrap;
+    padding: 13px;
   }
 
   .section-score {
@@ -2128,7 +2495,9 @@ footer {
 
   .indicator-row {
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    gap: 10px;
+    min-height: 0;
+    padding: 12px;
   }
 
   .indicator-row > div:first-child,
@@ -2143,6 +2512,20 @@ footer {
   .shadow-gift,
   .synthesis-card {
     grid-template-columns: 1fr;
+  }
+
+  .section-body {
+    padding: 0 12px 12px;
+  }
+
+  .info-box {
+    min-height: 0;
+    padding: 13px;
+  }
+
+  .synthesis-card {
+    gap: 14px;
+    padding: 14px;
   }
 
   .synthesis-card aside {
@@ -2287,6 +2670,7 @@ footer {
   .header-actions,
   .report-selector,
   .view-selector,
+  .synastry-depth-control,
   .payload-card,
   footer {
     display: none !important;
@@ -2340,6 +2724,8 @@ footer {
   }
 
   .natal-card,
+  .natal-overview,
+  .natal-wheel-card,
   .fixed-cross-panel,
   .info-panel,
   .list-panel,
@@ -2363,6 +2749,8 @@ footer {
   }
 
   .natal-card,
+  .natal-overview,
+  .natal-wheel-card,
   .fixed-cross-panel,
   .insight-panel,
   .geometry-section,
@@ -2416,6 +2804,7 @@ footer {
   }
 
   .summary-grid,
+  .natal-wheel-grid,
   .aspect-card-grid,
   .natal-profile-grid,
   .analysis-grid,
@@ -2426,6 +2815,10 @@ footer {
 
   .summary-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .natal-wheel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .score-card {

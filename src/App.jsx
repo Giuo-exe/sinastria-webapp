@@ -73,6 +73,15 @@ const HORIZONTAL_FOV = 92;
 const VERTICAL_FOV = 68;
 const REPORT_API_URL = import.meta.env.VITE_REPORT_API_URL?.replace(/\/$/, '');
 
+function isCompactViewport() {
+  return typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches;
+}
+
+function createSectionOpenState(sections) {
+  const shouldOpen = !isCompactViewport();
+  return Object.fromEntries(sections.map((sezione) => [sezione.tipo, shouldOpen]));
+}
+
 const tonePalettes = {
   identity: { base: '#f0c981', light: '#ffe0a3', copy: '#f2dfc6', bg: '#17120c' },
   depth: { base: '#38bdf8', light: '#a5e8ff', copy: '#cceffc', bg: '#07141a' },
@@ -125,9 +134,7 @@ function App() {
   const [reports, setReports] = useState(reportCatalog);
   const [reportId, setReportId] = useState(reportCatalog[0].id);
   const [viewMode, setViewMode] = useState('all');
-  const [openSections, setOpenSections] = useState(() =>
-    Object.fromEntries(reportCatalog[0].sezioni.map((sezione) => [sezione.tipo, true]))
-  );
+  const [openSections, setOpenSections] = useState(() => createSectionOpenState(reportCatalog[0].sezioni));
   const [showPayload, setShowPayload] = useState(false);
   const [copyState, setCopyState] = useState('Copia JSON');
   const report = useMemo(
@@ -144,7 +151,7 @@ function App() {
   const payloadJson = useMemo(() => JSON.stringify(databasePayload, null, 2), [databasePayload]);
 
   useEffect(() => {
-    setOpenSections(Object.fromEntries(report.sezioni.map((sezione) => [sezione.tipo, true])));
+    setOpenSections(createSectionOpenState(report.sezioni));
     setShowPayload(false);
     setCopyState('Copia JSON');
   }, [report]);
@@ -326,6 +333,9 @@ function DataQualityNotice({ inputQuality }) {
 }
 
 function ViewSelector({ value, onChange, report }) {
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollY = useRef(0);
+  const frameRef = useRef(0);
   const viewOptions = [
     { id: 'all', label: 'Tutto', description: 'Report completo' },
     { id: 'natalA', label: 'Tema natale A', description: `Solo ${report.persone[0].nome}` },
@@ -334,8 +344,46 @@ function ViewSelector({ value, onChange, report }) {
     { id: 'sky', label: 'Cielo AR', description: 'Camera e stelle' },
   ];
 
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
+    function handleScroll() {
+      if (frameRef.current) return;
+
+      frameRef.current = window.requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        const delta = currentY - lastScrollY.current;
+
+        if (!isCompactViewport() || currentY < 72) {
+          setIsHidden(false);
+        } else if (delta > 9) {
+          setIsHidden(true);
+        } else if (delta < -9) {
+          setIsHidden(false);
+        }
+
+        lastScrollY.current = currentY;
+        frameRef.current = 0;
+      });
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      if (frameRef.current) window.cancelAnimationFrame(frameRef.current);
+    };
+  }, []);
+
+  useEffect(() => setIsHidden(false), [value, report.id]);
+
   return (
-    <nav className="view-selector" aria-label="Seleziona vista report">
+    <nav
+      className={isHidden ? 'view-selector view-selector-hidden' : 'view-selector'}
+      aria-label="Seleziona vista report"
+    >
       {viewOptions.map((option) => (
         <button
           key={option.id}
@@ -410,11 +458,58 @@ function NatalChartCard({ tema, geometrie }) {
 }
 
 function SynastryReportSection({ report, sezioni, openSections, onToggleSection }) {
+  const [showFullAnalysis, setShowFullAnalysis] = useState(() => !isCompactViewport());
+  const analysisBeforePrint = useRef(showFullAnalysis);
   const synastryGeometries = getGeometriesById(report.geometrie, report.sinastria.geometrieCondiviseIds);
+  const essentialPanels = [
+    { title: 'Matrice pianeti e assi', items: report.sinastria.matriceRelazionale?.slice(0, 3), tone: 'fusion' },
+    { title: 'Case attivate nella relazione', items: report.sinastria.caseRelazionali?.slice(0, 3), tone: 'roots' },
+    { title: 'Stelle fisse nelle case dell altro', items: report.sinastria.stelleFisseCase?.slice(0, 4), tone: 'star' },
+    { title: 'Geometrie A-B e B-A', items: report.sinastria.geometrieIncrociate?.slice(0, 2), tone: 'karma' },
+  ];
+  const completePanels = [
+    { title: 'Matrice pianeti e assi', items: report.sinastria.matriceRelazionale, tone: 'fusion' },
+    { title: 'Ascendente, Discendente e nodi', items: report.sinastria.pianetiAssiNodi, tone: 'identity' },
+    { title: 'Case attivate nella relazione', items: report.sinastria.caseRelazionali, tone: 'roots' },
+    { title: 'Stelle fisse nelle case dell altro', items: report.sinastria.stelleFisseCase, tone: 'star' },
+    { title: 'Geometrie A-B e B-A', items: report.sinastria.geometrieIncrociate, tone: 'karma' },
+    { title: 'Stelle fisse incrociate', items: report.sinastria.stelleFisseIncrociate, tone: 'star' },
+    { title: 'Stellium contro stellium', items: report.sinastria.stelliumIncrociati, tone: 'heart' },
+  ];
+
+  useEffect(() => {
+    setShowFullAnalysis(!isCompactViewport());
+  }, [report.id]);
+
+  useEffect(() => {
+    if (!document.body.classList.contains('pdf-export')) {
+      analysisBeforePrint.current = showFullAnalysis;
+    }
+  }, [showFullAnalysis]);
+
+  useEffect(() => {
+    function preparePrint() {
+      analysisBeforePrint.current = showFullAnalysis;
+      setShowFullAnalysis(true);
+    }
+
+    function restoreAfterPrint() {
+      setShowFullAnalysis(analysisBeforePrint.current);
+    }
+
+    window.addEventListener('beforeprint', preparePrint);
+    window.addEventListener('afterprint', restoreAfterPrint);
+    return () => {
+      window.removeEventListener('beforeprint', preparePrint);
+      window.removeEventListener('afterprint', restoreAfterPrint);
+    };
+  }, [showFullAnalysis]);
 
   return (
     <section className="synastry-report" aria-label="Sinastria completa">
       <PanelHeading eyebrow="Terza fase" title={report.sinastria.titolo} text={report.sinastria.introduzione} />
+
+      <SynastryNatalOverview report={report} />
 
       <section className="summary-grid" aria-label="Punteggi di connessione">
         {sezioni.map((sezione) => (
@@ -422,32 +517,41 @@ function SynastryReportSection({ report, sezioni, openSections, onToggleSection 
         ))}
       </section>
 
-      <SynastryHighlights report={report} />
-      <AnalysisGrid
-        panels={[
-          { title: 'Matrice pianeti e assi', items: report.sinastria.matriceRelazionale, tone: 'fusion' },
-          { title: 'Ascendente, Discendente e nodi', items: report.sinastria.pianetiAssiNodi, tone: 'identity' },
-          { title: 'Case attivate nella relazione', items: report.sinastria.caseRelazionali, tone: 'roots' },
-          { title: 'Geometrie A-B e B-A', items: report.sinastria.geometrieIncrociate, tone: 'karma' },
-          { title: 'Stelle fisse incrociate', items: report.sinastria.stelleFisseIncrociate, tone: 'star' },
-          { title: 'Stellium contro stellium', items: report.sinastria.stelliumIncrociati, tone: 'heart' },
-        ]}
-      />
-      <FixedCrossPanel croce={report.sinastria.croceFissa} />
+      <SynastryHighlights report={report} limit={showFullAnalysis ? undefined : 6} />
 
-      <div className="synastry-info-grid">
-        <StructuredListPanel title="Stellium in relazione" items={report.sinastria.stelliumRelazionali} tone="heart" />
-        <StructuredListPanel title="Attivazioni delle geometrie natali" items={report.sinastria.attivazioniGeometrieNatali} tone="karma" />
-        <StructuredListPanel title="Stelle fisse nella sinastria" items={report.sinastria.stelleFisseCondivise} tone="star" />
+      <div className="synastry-depth-control">
+        <div>
+          <strong>{showFullAnalysis ? 'Analisi completa' : 'Lettura essenziale'}</strong>
+          <span>
+            {showFullAnalysis
+              ? 'Sono visibili tutti gli incroci tecnici e le geometrie.'
+              : 'Punti portanti, case, stelle fisse e geometrie principali.'}
+          </span>
+        </div>
+        <button type="button" className="tool-button ghost" onClick={() => setShowFullAnalysis((value) => !value)}>
+          <ChevronDown className={showFullAnalysis ? 'chevron open' : 'chevron'} size={18} aria-hidden="true" />
+          {showFullAnalysis ? 'Riduci' : 'Approfondisci'}
+        </button>
       </div>
 
+      <AnalysisGrid panels={showFullAnalysis ? completePanels : essentialPanels} />
+      <FixedCrossPanel croce={report.sinastria.croceFissa} />
+
+      {showFullAnalysis && (
+        <div className="synastry-info-grid">
+          <StructuredListPanel title="Stellium in relazione" items={report.sinastria.stelliumRelazionali} tone="heart" />
+          <StructuredListPanel title="Attivazioni delle geometrie natali" items={report.sinastria.attivazioniGeometrieNatali} tone="karma" />
+          <StructuredListPanel title="Stelle fisse nella sinastria" items={report.sinastria.stelleFisseCondivise} tone="star" />
+        </div>
+      )}
+
       <GeometryGallery
-        geometrie={synastryGeometries}
+        geometrie={showFullAnalysis ? synastryGeometries : synastryGeometries.slice(0, 3)}
         eyebrow="Geometrie condivise"
         title="Figure inter-tema"
         text="Qui la ruota mostra le figure nate dall incrocio tra i due temi, incluse attivazioni e geometrie miste."
       />
-      <OverlayPanel overlay={report.overlay} />
+      {showFullAnalysis && <OverlayPanel overlay={report.overlay} />}
 
       <section className="report-stack" aria-label="Dettaglio tipi di connessione">
         {sezioni.map((sezione) => (
@@ -461,6 +565,33 @@ function SynastryReportSection({ report, sezioni, openSections, onToggleSection 
       </section>
 
       <Synthesis report={report} />
+    </section>
+  );
+}
+
+function SynastryNatalOverview({ report }) {
+  return (
+    <section className="natal-overview" aria-label="Temi natali completi prima della sovrapposizione">
+      <PanelHeading
+        eyebrow="Prima della sovrapposizione"
+        title="Le due mappe complete"
+        text="Pianeti, punti sensibili, cuspidi Placidus e aspetti principali: due strutture autonome che la sinastria mette in dialogo."
+      />
+      <div className="natal-wheel-grid">
+        {report.temiNatali.map((theme) => (
+          <article className={`natal-wheel-card natal-wheel-card-${theme.key}`} key={theme.key}>
+            <header>
+              <span>{theme.ruolo}</span>
+              <h3>{theme.nome}</h3>
+              <strong>
+                <ZodiacIcon sign={theme.ascendente} size={20} />
+                AC {theme.ascendente}
+              </strong>
+            </header>
+            <FullNatalWheel theme={theme} chart={report.temi[theme.key]} />
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
@@ -1014,7 +1145,9 @@ function FixedStarsList({ title, items, tone = 'star' }) {
   );
 }
 
-function SynastryHighlights({ report }) {
+function SynastryHighlights({ report, limit }) {
+  const aspects = Number.isFinite(limit) ? report.aspettiChiave.slice(0, limit) : report.aspettiChiave;
+
   return (
     <section className="insight-panel" aria-label="Aspetti principali">
       <PanelHeading
@@ -1023,7 +1156,7 @@ function SynastryHighlights({ report }) {
         text="Gli aspetti sotto guidano la lettura: orb stretti, assi coinvolti e contatti relazionali forti."
       />
       <div className="aspect-card-grid">
-        {report.aspettiChiave.map((aspetto) => (
+        {aspects.map((aspetto) => (
           <article className={`aspect-card ${aspetto.tipo}`} key={aspetto.titolo}>
             <div>
               <strong>{aspetto.titolo}</strong>
@@ -1079,6 +1212,140 @@ function GeometryCard({ geometria }) {
       </div>
       <ZodiacWheel geometria={geometria} />
     </article>
+  );
+}
+
+function FullNatalWheel({ theme, chart }) {
+  const center = 180;
+  const outerRadius = 154;
+  const innerRadius = 124;
+  const points = chart?.punti ?? [];
+  const houseCusps = chart?.houseCusps ?? [];
+  const placements = useMemo(() => layoutNatalPoints(points), [points]);
+  const natalAspects = useMemo(() => calculateNatalAspects(points), [points]);
+  const pointById = Object.fromEntries(placements.map((point) => [point.id, point]));
+
+  const coord = (longitude, radius) => {
+    const angle = ((longitude - 90) * Math.PI) / 180;
+    return {
+      x: center + Math.cos(angle) * radius,
+      y: center + Math.sin(angle) * radius,
+    };
+  };
+
+  return (
+    <div className="full-natal-wheel-wrap">
+      <svg
+        className="zodiac-wheel full-natal-wheel"
+        viewBox="0 0 360 360"
+        role="img"
+        aria-label={`Tema natale completo di ${theme.nome}`}
+      >
+        <circle className="wheel-bg" cx={center} cy={center} r={outerRadius} />
+        <circle className="wheel-inner" cx={center} cy={center} r={innerRadius} />
+
+        {zodiacSigns.map((sign, index) => {
+          const mark = coord(index * 30, outerRadius);
+          const markInner = coord(index * 30, innerRadius);
+          const label = coord(index * 30 + 15, 166);
+
+          return (
+            <g key={sign} style={{ '--sign-color': signColor(sign) }}>
+              <line
+                className="wheel-mark"
+                x1={markInner.x}
+                y1={markInner.y}
+                x2={mark.x}
+                y2={mark.y}
+                stroke={signColor(sign)}
+              />
+              <ZodiacSvgGlyph sign={sign} x={label.x} y={label.y} size={13} />
+            </g>
+          );
+        })}
+
+        {houseCusps.map((longitude, index) => {
+          const outside = coord(longitude, innerRadius);
+          const inside = coord(longitude, 45);
+          const label = coord(longitude + 4, 55);
+
+          return (
+            <g key={`house-${index + 1}`}>
+              <line
+                className={index % 3 === 0 ? 'natal-house-line axis' : 'natal-house-line'}
+                x1={inside.x}
+                y1={inside.y}
+                x2={outside.x}
+                y2={outside.y}
+              />
+              <text className="natal-house-label" x={label.x} y={label.y} textAnchor="middle">
+                H{index + 1}
+              </text>
+            </g>
+          );
+        })}
+
+        {natalAspects.map((aspect) => {
+          const fromPoint = pointById[aspect.from];
+          const toPoint = pointById[aspect.to];
+          if (!fromPoint || !toPoint) return null;
+          const from = coord(fromPoint.lon, fromPoint.radius);
+          const to = coord(toPoint.lon, toPoint.radius);
+
+          return (
+            <line
+              key={`${aspect.from}-${aspect.to}-${aspect.tipo}`}
+              className="wheel-aspect natal-aspect"
+              x1={from.x}
+              y1={from.y}
+              x2={to.x}
+              y2={to.y}
+              stroke={aspectColor(aspect.tipo)}
+              strokeDasharray={aspectDash(aspect.tipo)}
+              opacity={Math.max(0.36, 0.84 - aspect.orb * 0.12)}
+            />
+          );
+        })}
+
+        {placements.map((point) => {
+          const dot = coord(point.lon, point.radius);
+          const label = coord(point.lon, point.labelRadius);
+          const isAngle = ['AC', 'DC', 'IC', 'MC'].includes(point.name);
+
+          return (
+            <g key={point.id}>
+              <line className="wheel-pointer natal-pointer" x1={dot.x} y1={dot.y} x2={label.x} y2={label.y} />
+              <circle
+                className={isAngle ? 'wheel-point natal-point angle' : 'wheel-point natal-point'}
+                cx={dot.x}
+                cy={dot.y}
+                r={isAngle ? 5.8 : 4.8}
+              >
+                <title>
+                  {point.name} {point.degree}deg{String(point.minute).padStart(2, '0')} {point.sign}, casa {point.house}
+                </title>
+              </circle>
+              <text className="wheel-point-label natal-point-label" x={label.x} y={label.y} textAnchor="middle">
+                {shortNatalPoint(point)}
+              </text>
+            </g>
+          );
+        })}
+
+        <circle className="natal-center-disc" cx={center} cy={center} r="32" />
+        <text className="natal-center-name" x={center} y={center - 2} textAnchor="middle">
+          {theme.nome}
+        </text>
+        <text className="natal-center-meta" x={center} y={center + 12} textAnchor="middle">
+          PLACIDUS
+        </text>
+      </svg>
+      <div className="natal-wheel-legend">
+        <span>{points.length} punti</span>
+        <span>{houseCusps.length || 4} cuspidi/assi</span>
+        <span>{natalAspects.length} aspetti stretti</span>
+      </div>
+    </div>
   );
 }
 
@@ -1680,6 +1947,80 @@ function shortPoint(point) {
   };
 
   return `${point.owner.slice(0, 1)} ${names[point.name] ?? point.name}`;
+}
+
+function shortNatalPoint(point) {
+  const names = {
+    Sole: 'Sol',
+    Luna: 'Lun',
+    Mercurio: 'Mer',
+    Venere: 'Ven',
+    Marte: 'Mar',
+    Giove: 'Gio',
+    Saturno: 'Sat',
+    Urano: 'Ura',
+    Nettuno: 'Net',
+    Plutone: 'Plu',
+    'Nodo Nord': 'NN',
+    Lilith: 'Lil',
+    Chirone: 'Chi',
+    Fortuna: 'For',
+  };
+
+  return names[point.name] ?? point.name;
+}
+
+function layoutNatalPoints(points) {
+  const sorted = [...points].sort((a, b) => a.lon - b.lon);
+  let tier = 0;
+
+  return sorted.map((point, index) => {
+    const previous = sorted[index - 1];
+    const gap = previous ? point.lon - previous.lon : 30;
+    tier = gap < 7 ? (tier + 1) % 3 : 0;
+    const radius = 113 - tier * 17;
+
+    return {
+      ...point,
+      radius,
+      labelRadius: radius - 10,
+    };
+  });
+}
+
+function calculateNatalAspects(points) {
+  const excluded = new Set(['AC', 'DC', 'IC', 'MC']);
+  const candidates = points.filter((point) => !excluded.has(point.name));
+  const targets = [
+    { tipo: 'CONG', angle: 0 },
+    { tipo: 'SEST', angle: 60 },
+    { tipo: 'QUAD', angle: 90 },
+    { tipo: 'TRIG', angle: 120 },
+    { tipo: 'OPP', angle: 180 },
+  ];
+  const aspects = [];
+
+  for (let firstIndex = 0; firstIndex < candidates.length; firstIndex += 1) {
+    for (let secondIndex = firstIndex + 1; secondIndex < candidates.length; secondIndex += 1) {
+      const first = candidates[firstIndex];
+      const second = candidates[secondIndex];
+      const distance = Math.abs(shortestAngle(first.lon - second.lon));
+      const match = targets
+        .map((target) => ({ ...target, orb: Math.abs(distance - target.angle) }))
+        .sort((a, b) => a.orb - b.orb)[0];
+
+      if (match.orb <= 2.5) {
+        aspects.push({
+          from: first.id,
+          to: second.id,
+          tipo: match.tipo,
+          orb: match.orb,
+        });
+      }
+    }
+  }
+
+  return aspects.sort((a, b) => a.orb - b.orb).slice(0, 24);
 }
 
 function aspectColor(type) {

@@ -1,5 +1,71 @@
 import { reportSeed } from '../synastryReport.js';
 
+const houseCusps = {
+  giulio: [
+    220.95, 250.0167, 284.45, 321.2, 353.8667, 20.05,
+    40.95, 70.0167, 104.45, 141.2, 173.8667, 200.05,
+  ],
+  nives: [
+    77.15, 97.7167, 117.2167, 139.75, 170.1, 212.45,
+    257.15, 277.7167, 297.2167, 319.75, 350.1, 32.45,
+  ],
+};
+
+const fixedStarsByTheme = {
+  giulio: [
+    {
+      stella: 'Sirio',
+      punto: 'Giove',
+      posizione: 'Sirio 14deg05 Cancro - Giove 15deg03 Cancro',
+      orb: '0.97deg',
+      testo:
+        'Giove con Sirio rafforza generosita, visione e desiderio di proteggere. In casa 9 sostiene studio, ricerca di senso e capacita di trasmettere fiducia.',
+    },
+    {
+      stella: 'Betelgeuse',
+      punto: 'Nodo Nord',
+      posizione: 'Betelgeuse 28deg45 Gemelli - Nodo 28deg27 Gemelli',
+      orb: '0.30deg',
+      testo:
+        'Il Nodo Nord con Betelgeuse valorizza parola, coraggio mentale e capacita di aprire strade attraverso idee, nomi e narrazioni personali.',
+    },
+  ],
+  nives: [
+    {
+      stella: 'Pleiadi',
+      punto: 'Saturno',
+      posizione: 'Alcyone 29deg59 Toro - Saturno 29deg45 Toro',
+      orb: '0.24deg',
+      testo:
+        'Saturno vicino ad Alcyone rende sensibili ai temi di memoria e sicurezza. Il dono e trasformare una percezione finissima in maturita, costanza e cura concreta.',
+    },
+    {
+      stella: 'Regolo',
+      punto: 'Venere',
+      posizione: 'Regolo 29deg50 Leone - Venere 29deg05 Leone',
+      orb: '0.75deg',
+      testo:
+        'Venere con Regolo porta calore, dignita affettiva e forte presenza del cuore. La qualita migliore emerge quando fierezza e generosita procedono insieme.',
+    },
+    {
+      stella: 'Antares',
+      punto: 'Plutone / Chirone',
+      posizione: 'Antares 9deg46 Sagittario - Plutone 10deg12 - Chirone 11deg04',
+      orb: '0.44deg / 1.30deg',
+      testo:
+        'Antares intensifica il nucleo Plutone-Chirone: grande forza di rigenerazione, sincerita radicale e capacita di trasformare una ferita in consapevolezza.',
+    },
+    {
+      stella: 'Scheat',
+      punto: 'Fortuna',
+      posizione: 'Scheat 29deg22 Pesci - Fortuna 29deg32 Pesci',
+      orb: '0.16deg',
+      testo:
+        'Fortuna con Scheat amplifica immaginazione e sensibilita. Quando l ispirazione trova un contenitore concreto, puo diventare una risorsa creativa molto personale.',
+    },
+  ],
+};
+
 const geometryUpdates = {
   geo_inter_fixed_grand_cross_macro: {
     titolo: 'Croce Fissa macro: il contenitore della relazione',
@@ -230,7 +296,7 @@ const updatedNatalThemes = reportSeed.temiNatali.map((theme) => {
             }
           : item
       ),
-      stelleFisse: [],
+      stelleFisse: fixedStarsByTheme.giulio,
     };
   }
 
@@ -264,7 +330,7 @@ const updatedNatalThemes = reportSeed.temiNatali.map((theme) => {
 
       return item;
     }),
-    stelleFisse: [],
+    stelleFisse: fixedStarsByTheme.nives,
   };
 });
 
@@ -272,6 +338,55 @@ const updatedGeometries = reportSeed.geometrie.map((geometry) => ({
   ...geometry,
   ...(geometryUpdates[geometry.id] ?? {}),
 }));
+
+const updatedThemes = Object.fromEntries(
+  Object.entries(reportSeed.temi).map(([key, theme]) => [
+    key,
+    {
+      ...theme,
+      houseCusps: houseCusps[key],
+    },
+  ])
+);
+
+const fixedStarHouseConnections = [
+  {
+    titolo: 'Giove-Sirio di Giulio nella casa 2 di Nives',
+    punti: ['Sirio 14deg05 Cancro', 'Giove G 15deg03', 'Casa 2 Nives'],
+    testo:
+      'La visione protettiva di Giulio entra nel campo del valore di Nives. Puo incoraggiarla a riconoscere talenti, fiducia personale e una sicurezza costruita con generosita ma anche concretezza.',
+  },
+  {
+    titolo: 'Nodo-Betelgeuse di Giulio nella casa 1 di Nives',
+    punti: ['Betelgeuse 28deg45 Gemelli', 'Nodo G 28deg27', 'Casa 1 Nives'],
+    testo:
+      'La firma evolutiva di Giulio tocca direttamente identita, voce e presenza di Nives. La relazione puo aiutarla a nominarsi con piu coraggio e a sperimentare versioni nuove di se.',
+  },
+  {
+    titolo: 'Saturno-Alcyone di Nives nella casa 7 di Giulio',
+    punti: ['Alcyone 29deg59 Toro', 'Saturno N 29deg45', 'Casa 7 Giulio'],
+    testo:
+      'La sensibilita saturnina di Nives entra nella casa della partnership di Giulio. Porta serieta e memoria, ma anche il potenziale di costruire accordi solidi quando aspettative e responsabilita vengono dette con chiarezza.',
+  },
+  {
+    titolo: 'Venere-Regolo di Nives nella casa 10 di Giulio',
+    punti: ['Regolo 29deg50 Leone', 'Venere N 29deg05', 'Casa 10 Giulio'],
+    testo:
+      'Il cuore leonino di Nives illumina direzione, immagine pubblica e ambizione di Giulio. Lei puo sostenerlo nel mostrarsi con piu calore e nel dare una forma visibile a cio che ama.',
+  },
+  {
+    titolo: 'Plutone-Antares di Nives nella casa 2 di Giulio',
+    punti: ['Antares 9deg46 Sagittario', 'Plutone N 10deg12', 'Casa 2 Giulio'],
+    testo:
+      'Nives tocca in profondita il senso di valore e sicurezza di Giulio. Il contatto puo rendere piu consapevoli risorse, paure e desideri, favorendo una forza personale meno dipendente dal controllo.',
+  },
+  {
+    titolo: 'Fortuna-Scheat di Nives nella casa 5 di Giulio',
+    punti: ['Scheat 29deg22 Pesci', 'Fortuna N 29deg32', 'Casa 5 Giulio'],
+    testo:
+      'La sensibilita creativa di Nives cade nella casa del piacere, della passione e dell espressione di Giulio. E una firma fertile per immaginazione, gioco affettivo e ispirazione condivisa.',
+  },
+];
 
 export const giulioNivesReport = {
   ...reportSeed,
@@ -285,13 +400,16 @@ export const giulioNivesReport = {
     language: 'it',
     zodiac: 'tropical',
     houseSystem: 'Placidus',
+    fixedStarFrame: 'Eclittica tropicale J2000',
+    fixedStarOrb: '1.5deg',
     generatedFor: 'Hermes structured-output validation',
   },
   inputQuality: {
     status: 'partial',
     warnings: [
       'Posizioni planetarie, angoli e cuspidi Placidus sono completi per entrambi.',
-      'Non e stato fornito un catalogo di stelle fisse con epoca e longitudini: le congiunzioni stellari restano non calcolabili e non vengono inventate.',
+      'Le stelle fisse sono calcolate dalle coordinate equatoriali del catalogo interno all epoca J2000 e trasformate in longitudine eclittica tropicale.',
+      'Le date di nascita non sono presenti: per una precisione storica completa le stelle andranno precesse all epoca natale quando Hermes ricevera data, ora e luogo.',
       'La Croce Fissa principale e indicata come macro-geometria: il nucleo Sole-Saturno-Venere e esatto, mentre il polo Acquario usa orbi piu larghi.',
     ],
   },
@@ -300,7 +418,8 @@ export const giulioNivesReport = {
     subjectB: 'Nives',
     suppliedPositions: true,
     suppliedHouseSystem: 'Placidus',
-    fixedStarsCatalogSupplied: false,
+    fixedStarsCatalogSupplied: true,
+    fixedStarsEpoch: 'J2000',
     subjectAHouseCuspsComplete: true,
     subjectBHouseCuspsComplete: true,
   },
@@ -309,7 +428,7 @@ export const giulioNivesReport = {
     aspectDistanceMethod: 'distanza angolare minima su 360 gradi',
     geometryMaxOrb: 6,
     exactGeometryPreferredOrb: 3,
-    fixedStarsStatus: 'not_calculable',
+    fixedStarsStatus: 'calculated_j2000',
     strongestHarmoniousAspects: [
       'Nettuno Giulio trigono Giove Nives, orb 0.38deg',
       'Sole Giulio trigono Fortuna Nives, orb 0.40deg',
@@ -327,27 +446,37 @@ export const giulioNivesReport = {
     note:
       'Ricalcolo v2 con indicatori armonici estesi e dichiarati. I bonus geometrici sono separati e ogni peso e collegato a un evidenza tecnica.',
   },
+  temi: updatedThemes,
   temiNatali: updatedNatalThemes,
   sinastria: {
     ...reportSeed.sinastria,
     titolo: 'Sinastria completa Giulio-Nives',
     introduzione:
-      'Giulio e Nives possiedono una sinastria intensa, ma non soltanto difficile. Il nucleo fisso da profondita e tenuta; il Grande Trigono d acqua, il Rettangolo Mistico e numerosi aspetti armonici stretti mostrano comprensione, ispirazione e capacita di ricostruire. La relazione chiede maturita, ma offre anche una base reale per sentirsi riconosciuti e sostenuti.',
-    stelleFisseIncrociate: [
-      {
-        titolo: 'Calcolo stelle fisse sospeso',
-        punti: ['Stato: not_calculable'],
-        testo:
-          'Senza un catalogo con epoca e longitudini, il report non associa stelle ai pianeti. Il campo resta pronto per essere popolato da Hermes quando il dato astronomico sara disponibile.',
-      },
-    ],
+      'Giulio e Nives possiedono una sinastria intensa e ricca di risorse. Il nucleo fisso porta profondita e tenuta; il Grande Trigono d acqua, il Rettangolo Mistico e numerosi aspetti armonici stretti mostrano comprensione, ispirazione e capacita di ritrovarsi. La lettura essenziale mette subito in evidenza cio che sostiene il rapporto, lasciando disponibili tutti gli approfondimenti tecnici.',
+    stelleFisseIncrociate: reportSeed.sinastria.stelleFisseIncrociate,
     stelleFisseCondivise: [
       {
-        titolo: 'Nessuna stella inventata',
+        titolo: 'Asse Sole-Saturno custodito da Alcyone',
         testo:
-          'La relazione viene letta attraverso pianeti, assi, case e geometrie verificabili. Le stelle fisse saranno aggiunte solo con un catalogo esplicito e orb dichiarati.',
+          'Saturno di Nives, vicino alle Pleiadi, si oppone con grande precisione al Sole di Giulio. La forza non sta nel peso fine a se stesso, ma nella possibilita di trasformare memoria e cautela in affidabilita relazionale.',
+      },
+      {
+        titolo: 'Venere-Regolo rende visibile il cuore',
+        testo:
+          'La Venere di Nives con Regolo cade nella casa 10 di Giulio e quadra il suo Sole. Il rapporto invita entrambi a un amore piu fiero, espresso e coerente con i propri valori.',
+      },
+      {
+        titolo: 'Sirio e Betelgeuse sostengono valore e identita',
+        testo:
+          'Le stelle di Giulio entrano nelle case 2 e 1 di Nives: la sua fiducia e la sua parola possono incoraggiare autostima, presenza e una narrazione personale piu coraggiosa.',
+      },
+      {
+        titolo: 'Antares e Scheat trasformano e ispirano',
+        testo:
+          'Le firme di Nives toccano le case 2 e 5 di Giulio. Una lavora sulla forza personale, l altra sulla creativita: insieme chiedono intensita con direzione, non intensita dispersa.',
       },
     ],
+    stelleFisseCase: fixedStarHouseConnections,
     croceFissa: {
       ...reportSeed.sinastria.croceFissa,
       sottotitolo: 'Croce Fissa macro e nucleo T-Square esatto',

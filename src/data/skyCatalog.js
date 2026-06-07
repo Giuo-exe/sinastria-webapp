@@ -211,10 +211,10 @@ export const zodiacConstellations = [
 }));
 
 export const fixedStarCatalog = {
-  Sirio: { name: 'Sirio', ra: 101.287, dec: -16.716, mag: -1.46 },
-  Betelgeuse: { name: 'Betelgeuse', ra: 88.793, dec: 7.407, mag: 0.5 },
-  Pleiadi: { name: 'Alcyone / Pleiadi', ra: 56.871, dec: 24.105, mag: 2.9 },
-  Regolo: { name: 'Regolo', ra: 152.093, dec: 11.967, mag: 1.4 },
-  Antares: { name: 'Antares', ra: 247.352, dec: -26.432, mag: 1.1 },
-  Scheat: { name: 'Scheat', ra: 345.944, dec: 28.083, mag: 2.4 },
+  Sirio: { name: 'Sirio', ra: 101.287, dec: -16.716, lonJ2000: 104.0815, mag: -1.46 },
+  Betelgeuse: { name: 'Betelgeuse', ra: 88.793, dec: 7.407, lonJ2000: 88.7547, mag: 0.5 },
+  Pleiadi: { name: 'Alcyone / Pleiadi', ra: 56.871, dec: 24.105, lonJ2000: 59.9922, mag: 2.9 },
+  Regolo: { name: 'Regolo', ra: 152.093, dec: 11.967, lonJ2000: 149.8292, mag: 1.4 },
+  Antares: { name: 'Antares', ra: 247.352, dec: -26.432, lonJ2000: 249.7624, mag: 1.1 },
+  Scheat: { name: 'Scheat', ra: 345.944, dec: 28.083, lonJ2000: 359.3747, mag: 2.4 },
 };
